@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exercice 4 de la formation Community Manager chez MODE 83 : Créer une page tarifs avec Local WP et Elementor Gratuit. Suivez ce tutoriel étape par étape pour maîtriser la création de pages de tarifs attractives et efficaces pour votre site WordPress.">
+    <meta name="keywords" content="Exercice 4, Créer une page tarifs, Local WP, Elementor Gratuit, Tutoriel WordPress, Formation Community Manager, MODE 83, Page de Tarifs, Design Web, Création de Site Web">
+    <meta name="author" content="MODE 83 - Centre de Formation Numérique">
+    <meta property="og:title" content="Exercice 4 — Créer une page tarifs avec Elementor + LocalWP | MODE 83">
+    <meta property="og:description" content="Exercice 4 de la formation Community Manager chez MODE 83 : Créer une page tarifs avec Local WP et Elementor Gratuit. Suivez ce tutoriel étape par étape pour maîtriser la création de pages de tarifs attractives et efficaces pour votre site WordPress.">
+    <meta property="og:image" content="https://mode83.fr/images/exo4-preview.png">
+    
+    
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+    <title>Exercice 4 — Créer une page tarifs avec Elementor + LocalWP | MODE 83</title>
+
+    <style>
+        :root {
+            --bg-primary:#080810;--bg-secondary:#10101a;--bg-card:#181828;
+            --accent-primary:#6C5CE7;--accent-secondary:#a29bfe;--accent-warm:#fdcb6e;
+            --accent-success:#00b894;--accent-warning:#fdcb6e;--accent-danger:#d63031;
+            --accent-localwp:#51E27D;--accent-teal:#00cec9;--accent-cool:#74b9ff;
+            --accent-orange:#e17055;
+            --text-primary:#eef0f6;--text-secondary:#9298b0;--text-muted:#5c6280;
+            --border-color:rgba(108,92,231,0.14);
+            --glow-primary:rgba(108,92,231,0.25);--glow-teal:rgba(0,206,201,0.2);
+            --radius-sm:8px;--radius-md:14px;--radius-lg:20px;
+            --font-display:'Outfit',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;overflow-x:hidden}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--accent-primary);border-radius:10px}
+
+        .ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+        .ambient-bg .orb{position:absolute;border-radius:50%;filter:blur(130px);opacity:.10;animation:orbFloat 24s ease-in-out infinite}
+        .ambient-bg .orb:nth-child(1){width:550px;height:550px;background:var(--accent-primary);top:-8%;right:-5%}
+        .ambient-bg .orb:nth-child(2){width:450px;height:450px;background:var(--accent-teal);bottom:-10%;left:-8%;animation-delay:-9s}
+        .ambient-bg .orb:nth-child(3){width:380px;height:380px;background:var(--accent-localwp);top:45%;left:55%;animation-delay:-16s}
+        @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-30px) scale(1.04)}66%{transform:translate(-18px,22px) scale(.96)}}
+
+        /* NAV */
+        .top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(8,8,16,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);padding:.6rem 0;transition:all .3s ease}
+        .top-nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.45)}
+        .nav-brand{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--text-primary);text-decoration:none}
+        .nav-brand span{color:var(--accent-primary)}
+        .nav-progress-wrap{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(108,92,231,.1)}
+        .nav-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-teal));border-radius:0 3px 3px 0;transition:width .15s ease}
+        .badge-exo{background:linear-gradient(135deg,var(--accent-primary),var(--accent-teal));color:#fff;font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.5px}
+        .badge-localwp{background:rgba(81,226,125,.12);border:1px solid rgba(81,226,125,.3);color:var(--accent-localwp);font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:20px}
+
+        /* HERO */
+        .hero-section{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;position:relative}
+        .hero-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,var(--glow-primary) 0%,transparent 70%);pointer-events:none}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,92,231,.12);border:1px solid rgba(108,92,231,.25);padding:8px 20px;border-radius:50px;font-size:1.1rem;color:var(--accent-secondary);margin-bottom:1.2rem;animation:fadeInDown .8s ease}
+        .hero-tech-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:2rem;animation:fadeInDown .8s ease .15s backwards}
+        .tech-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:50px;font-size:.95rem;font-weight:600;border:1px solid}
+        .tech-badge.localwp{background:rgba(81,226,125,.08);border-color:rgba(81,226,125,.25);color:var(--accent-localwp)}
+        .tech-badge.elementor{background:rgba(108,92,231,.08);border-color:rgba(108,92,231,.25);color:var(--accent-secondary)}
+        .tech-badge.free{background:rgba(253,203,110,.08);border-color:rgba(253,203,110,.25);color:var(--accent-warning)}
+        .hero-title{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin-bottom:1.5rem;animation:fadeInUp .8s ease .2s backwards}
+        .hero-title .gradient-text{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--accent-teal) 50%,var(--accent-localwp) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-subtitle{font-size:1.3rem;color:var(--text-secondary);max-width:720px;margin:0 auto 2.5rem;animation:fadeInUp .8s ease .4s backwards}
+        .hero-stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;animation:fadeInUp .8s ease .6s backwards}
+        .hero-stat{text-align:center}.hero-stat-number{font-family:var(--font-display);font-weight:700;font-size:1.8rem;color:var(--accent-primary)}.hero-stat-label{font-size:1.1rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+        /* SIDEBAR */
+        .sidebar-nav{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:999;padding:1rem .7rem;display:flex;flex-direction:column;gap:4px}
+        .sidebar-dot{width:10px;height:10px;border-radius:50%;background:var(--text-muted);border:none;cursor:pointer;transition:all .3s ease;position:relative}
+        .sidebar-dot.active{background:var(--accent-primary);box-shadow:0 0 12px var(--glow-primary);transform:scale(1.3)}
+        .sidebar-dot:hover::after{content:attr(data-label);position:absolute;left:24px;top:50%;transform:translateY(-50%);background:var(--bg-card);color:var(--text-primary);padding:4px 12px;border-radius:6px;font-size:.72rem;white-space:nowrap;border:1px solid var(--border-color)}
+        @media(max-width:768px){.sidebar-nav{display:none}}
+
+        /* SECTIONS */
+        .tuto-section{padding:5rem 0;position:relative}
+        .section-number{font-family:var(--font-display);font-weight:800;font-size:6rem;color:rgba(108,92,231,.06);position:absolute;top:2rem;right:2rem;line-height:1;pointer-events:none;user-select:none}
+        .section-header{margin-bottom:3rem}
+        .section-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:1.1rem;color:var(--accent-success);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem}
+        .section-tag i{font-size:.65rem}
+        .section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2;margin-bottom:.8rem}
+        .section-desc{color:var(--text-secondary);font-size:1rem;max-width:700px}
+
+        /* STEP CARD */
+        .step-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;position:relative;transition:all .4s ease;overflow:hidden}
+        .step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-primary),var(--accent-teal));opacity:0;transition:opacity .3s ease}
+        .step-card:hover{border-color:rgba(108,92,231,.3);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+        .step-card:hover::before{opacity:1}
+        .step-card.completed{border-color:rgba(0,184,148,.3)}
+        .step-card.completed::before{background:var(--accent-success);opacity:1}
+        .step-card.localwp-step{border-color:rgba(81,226,125,.15)}
+        .step-card.localwp-step::before{background:linear-gradient(90deg,var(--accent-localwp),var(--accent-success))}
+
+        .step-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;cursor:pointer}
+        .step-number-badge{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-primary),rgba(108,92,231,.5));border-radius:12px;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:#fff;flex-shrink:0}
+        .step-number-badge.localwp-badge{background:linear-gradient(135deg,var(--accent-localwp),rgba(81,226,125,.5))}
+        .step-number-badge.teal-badge{background:linear-gradient(135deg,var(--accent-teal),rgba(0,206,201,.5))}
+        .step-number-badge.orange-badge{background:linear-gradient(135deg,var(--accent-orange),rgba(225,112,85,.5))}
+        .step-card.completed .step-number-badge{background:linear-gradient(135deg,var(--accent-success),rgba(0,184,148,.5))}
+
+        .step-title-area{flex:1}.step-title{font-family:var(--font-display);font-weight:600;font-size:1.3rem;margin-bottom:.2rem}.step-time{font-size:.78rem;color:var(--text-muted)}.step-time i{margin-right:4px}
+        .step-toggle{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(108,92,231,.1);border-radius:10px;color:var(--accent-secondary);transition:all .3s ease;cursor:pointer;border:none;flex-shrink:0}
+        .step-toggle i{transition:transform .3s ease}.step-toggle.open i{transform:rotate(180deg)}
+        .step-body{display:none;padding-top:.5rem}.step-body.show{display:block;animation:fadeIn .4s ease}
+
+        .instruction{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px solid rgba(108,92,231,.07);align-items:flex-start}.instruction:last-child{border-bottom:none}
+        .instruction-icon{width:28px;height:28px;min-width:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:1.1rem;flex-shrink:0;margin-top:2px}
+        .instruction-icon.click{background:rgba(108,92,231,.15);color:var(--accent-primary)}
+        .instruction-icon.type{background:rgba(0,184,148,.15);color:var(--accent-success)}
+        .instruction-icon.drag{background:rgba(0,206,201,.15);color:var(--accent-teal)}
+        .instruction-icon.info{background:rgba(253,203,110,.15);color:var(--accent-warning)}
+        .instruction-icon.setting{background:rgba(162,155,254,.15);color:var(--accent-secondary)}
+        .instruction-icon.localwp{background:rgba(81,226,125,.15);color:var(--accent-localwp)}
+        .instruction-text{font-size:1.1rem;color:var(--text-secondary);line-height:1.65}
+        .instruction-text strong{color:var(--text-primary);font-weight:600}
+        .instruction-text code{background:rgba(108,92,231,.12);color:var(--accent-secondary);padding:2px 8px;border-radius:5px;font-family:var(--font-mono);font-size:1.1rem}
+        .instruction-text .localwp-url{background:rgba(81,226,125,.1);color:var(--accent-localwp);padding:2px 8px;border-radius:5px;font-family:var(--font-mono);font-size:1.1rem;border:1px solid rgba(81,226,125,.2)}
+
+        /* BOXES */
+        .tip-box{background:rgba(108,92,231,.08);border-left:3px solid var(--accent-primary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.tip-box i{color:var(--accent-primary);margin-right:6px}.tip-box strong{color:var(--accent-secondary)}
+        .warning-box{background:rgba(214,48,49,.08);border-left:3px solid var(--accent-danger);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.warning-box i{color:var(--accent-danger);margin-right:6px}
+        .success-box{background:rgba(0,184,148,.08);border-left:3px solid var(--accent-success);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.success-box i{color:var(--accent-success);margin-right:6px}
+        .localwp-box{background:rgba(81,226,125,.06);border-left:3px solid var(--accent-localwp);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;margin:1rem 0;font-size:1.1rem;color:var(--text-secondary)}.localwp-box i{color:var(--accent-localwp);margin-right:6px}.localwp-box strong{color:var(--accent-localwp)}
+
+        /* PREVIEW */
+        .preview-mockup{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-lg);overflow:hidden;margin:1.5rem 0}
+        .mockup-toolbar{display:flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(0,0,0,.3);border-bottom:1px solid var(--border-color)}
+        .mockup-dot{width:10px;height:10px;border-radius:50%}.mockup-dot.red{background:#ff5f57}.mockup-dot.yellow{background:#ffbd2e}.mockup-dot.green{background:#28ca41}
+        .mockup-url{flex:1;text-align:center;font-size:1.1rem;color:var(--text-muted);font-family:var(--font-mono)}
+
+        /* PREREQ */
+        .prereq-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem;text-align:center;transition:all .3s ease;height:100%}
+        .prereq-card:hover{border-color:rgba(108,92,231,.3);transform:translateY(-3px)}
+        .prereq-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:1.4rem;margin:0 auto 1rem}
+        .prereq-card h5{font-family:var(--font-display);font-weight:600;font-size:1rem;margin-bottom:.4rem}.prereq-card p{font-size:.82rem;color:var(--text-muted);margin:0}
+
+        /* CHECK */
+        .check-item{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;cursor:pointer;user-select:none}
+        .check-box{width:22px;height:22px;min-width:22px;border:2px solid var(--text-muted);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .3s ease;font-size:.65rem;color:transparent}
+        .check-item.checked .check-box{background:var(--accent-success);border-color:var(--accent-success);color:#fff}
+        .check-item.checked .check-label{text-decoration:line-through;color:var(--text-muted)}
+        .check-label{font-size:.9rem;color:var(--text-secondary);transition:all .3s ease}
+
+        /* TABLE */
+        .recap-table{width:100%;border-collapse:separate;border-spacing:0;margin:1rem 0;font-size:1.1rem}
+        .recap-table th{background:rgba(108,92,231,.12);color:var(--accent-secondary);padding:.7rem 1rem;text-align:left;font-weight:600;border-bottom:1px solid var(--border-color)}
+        .recap-table th:first-child{border-radius:var(--radius-sm) 0 0 0}.recap-table th:last-child{border-radius:0 var(--radius-sm) 0 0}
+        .recap-table td{padding:.6rem 1rem;border-bottom:1px solid rgba(108,92,231,.05);color:var(--text-secondary)}
+        .recap-table tr:last-child td{border-bottom:none}.recap-table tr:hover td{background:rgba(108,92,231,.04)}
+
+        /* PROGRESS */
+        .progress-panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;position:sticky;top:90px}
+        .progress-title{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:1rem}
+        .progress-bar-wrap{height:8px;background:rgba(108,92,231,.1);border-radius:10px;overflow:hidden;margin-bottom:.5rem}
+        .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-teal));border-radius:10px;transition:width .5s ease;width:0%}
+        .progress-text{font-size:.78rem;color:var(--text-muted);margin-bottom:1.5rem}
+        .progress-section-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;font-size:.85rem;color:var(--text-secondary);cursor:pointer;transition:color .3s ease}
+        .progress-section-item:hover{color:var(--text-primary)}
+        .progress-section-item .status-icon{width:20px;height:20px;min-width:20px;border-radius:50%;border:2px solid var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:transparent;transition:all .3s ease}
+        .progress-section-item.done .status-icon{background:var(--accent-success);border-color:var(--accent-success);color:#fff}
+        .progress-section-item.active-section .status-icon{border-color:var(--accent-primary);box-shadow:0 0 8px var(--glow-primary)}
+        .section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border-color),transparent);margin:1rem 0}
+
+        /* PRICING PREVIEW */
+        .pricing-preview{display:flex;gap:8px;padding:1.2rem;justify-content:center;align-items:stretch;flex-wrap:wrap}
+        .pricing-card-preview{flex:1;min-width:120px;max-width:180px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:1rem .8rem;text-align:center;transition:all .3s ease;display:flex;flex-direction:column}
+        .pricing-card-preview.featured{border-color:rgba(108,92,231,.5);background:linear-gradient(135deg,rgba(108,92,231,.12),rgba(0,206,201,.06));transform:scale(1.04);box-shadow:0 0 25px rgba(108,92,231,.15)}
+        .pricing-card-preview .card-name{font-family:var(--font-display);font-weight:600;font-size:.78rem;margin-bottom:4px}
+        .pricing-card-preview .card-price{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--accent-primary);margin-bottom:6px}
+        .pricing-card-preview.featured .card-price{color:var(--accent-teal)}
+        .pricing-card-preview .card-feat{font-size:.62rem;color:var(--text-muted);line-height:1.5;margin-bottom:8px;flex:1}
+        .pricing-card-preview .card-btn{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.62rem;font-weight:600;border:1px solid var(--border-color);color:var(--text-secondary)}
+        .pricing-card-preview.featured .card-btn{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+        .featured-badge-preview{background:var(--accent-primary);color:#fff;font-size:.55rem;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;letter-spacing:.5px}
+
+        /* FOOTER */
+        .site-footer{background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:3rem 0 2rem;text-align:center}
+        .footer-brand{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--text-primary);margin-bottom:.5rem}.footer-brand span{color:var(--accent-primary)}
+        .footer-text{font-size:.82rem;color:var(--text-muted)}
+
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in-view{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease}
+        .fade-in-view.visible{opacity:1;transform:translateY(0)}
+        .confetti-container{position:fixed;inset:0;pointer-events:none;z-index:9999}
+        .confetti-piece{position:absolute;width:10px;height:10px;top:-10px;animation:confettiFall 3s ease-in forwards}
+        @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+        @media(max-width:992px){.progress-panel{position:relative;top:0;margin-bottom:2rem}}
+        @media(max-width:576px){.step-card{padding:1.3rem}.hero-stats{gap:1.5rem}.section-number{font-size:4rem}.pricing-preview{flex-direction:column;align-items:center}}
+    </style>
+</head>
+<body>
+
+<div class="ambient-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- NAV -->
+<nav class="top-nav" id="topNav">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+            <a href="#" class="nav-brand"><span>MODE</span>83 — page tarifs</a>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge-localwp"><i class="fas fa-server me-1"></i>LocalWP</span>
+                <span class="badge-exo">EXERCICE 4</span>
+                <span class="d-none d-md-inline" style="font-size:.78rem;color:var(--text-muted);" id="progressPercent">0%</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-progress-wrap"><div class="nav-progress-bar" id="navProgressBar"></div></div>
+</nav>
+<div class="sidebar-nav" id="sidebarNav"></div>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero-section" id="hero">
+    <div class="container">
+        <div class="hero-badge"><i class="fas fa-graduation-cap"></i> Formation CM — MODE 83 Draguignan</div>
+        <div class="hero-tech-badges">
+            <span class="tech-badge localwp"><i class="fas fa-server"></i> Local WP</span>
+            <span class="tech-badge elementor"><i class="fab fa-wordpress"></i> Elementor Gratuit</span>
+            <span class="tech-badge free"><i class="fas fa-tag"></i> 100% Gratuit</span>
+        </div>
+        <h1 class="hero-title">Créer une <span class="gradient-text">page tarifs<br>attractive</span></h1>
+        <p class="hero-subtitle">Guide pas à pas ultra-détaillé pour grands débutants.<br>3 cartes de prix avec listes d'icônes, boutons CTA et mise en avant de l'offre recommandée.</p>
+        <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-number">3</div><div class="hero-stat-label">Sections</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">~20</div><div class="hero-stat-label">Minutes</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">20+</div><div class="hero-stat-label">Étapes</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">0€</div><div class="hero-stat-label">Coût</div></div>
+        </div>
+    </div>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main class="container py-4">
+<div class="row">
+<div class="col-lg-8">
+
+    <!-- ═══ SECTION 0 : PRÉREQUIS ═══ -->
+    <section class="tuto-section fade-in-view" id="section-prerequis" data-nav-label="Prérequis">
+        <span class="section-number">00</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Avant de commencer</div>
+            <h2 class="section-title">Prérequis &amp; Préparation</h2>
+            <p class="section-desc">Vérifiez votre environnement Local WP et créez une nouvelle page.</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4">
+                <div class="prereq-card" style="border-color:rgba(81,226,125,.15)">
+                    <div class="prereq-icon" style="background:rgba(81,226,125,.12);color:var(--accent-localwp)"><i class="fas fa-server"></i></div>
+                    <h5>Local WP</h5><p>Site démarré</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="prereq-card">
+                    <div class="prereq-icon" style="background:rgba(108,92,231,.12);color:var(--accent-primary)"><i class="fas fa-puzzle-piece"></i></div>
+                    <h5>Elementor Free</h5><p>Installé &amp; activé</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="prereq-card">
+                    <div class="prereq-icon" style="background:rgba(253,203,110,.12);color:var(--accent-warning)"><i class="fas fa-tags"></i></div>
+                    <h5>3 Offres</h5><p>Starter / Pro / Premium</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 0.1 -->
+        <div class="step-card localwp-step" data-step="0.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge localwp-badge"><i class="fas fa-check-circle"></i></div>
+                <div class="step-title-area"><div class="step-title">Vérifier Local WP + Elementor</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon localwp"><i class="fas fa-desktop"></i></div><div class="instruction-text"><strong>Ouvrez Local WP</strong>. Vérifiez que votre site est <strong>démarré</strong> (point vert "Running"). Si vous n'avez pas de site, créez-en un : <strong>"+"</strong> → nommez-le <code>Agence CM</code> → Preferred → admin/admin → <strong>"Add Site"</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"WP Admin"</strong> pour ouvrir le tableau de bord WordPress. Vérifiez qu'<strong>Elementor</strong> apparaît dans le menu de gauche (sinon : Extensions → Ajouter → chercher "Elementor" → Installer → Activer).</div></div>
+            </div>
+        </div>
+
+        <!-- 0.2 -->
+        <div class="step-card" data-step="0.2">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge"><i class="fas fa-file-alt"></i></div>
+                <div class="step-title-area"><div class="step-title">Créer la page &amp; Ouvrir Elementor</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Pages → Ajouter une nouvelle page</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Titre : <code>Nos Tarifs</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Panneau droit → <strong>Modèle :</strong> <strong>"Elementor Pleine largeur"</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"Modifier avec Elementor"</strong>. L'éditeur visuel s'ouvre.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ SECTION 1 : TITRE ═══ -->
+    <section class="tuto-section fade-in-view" id="section-titre" data-nav-label="Titre H1">
+        <span class="section-number">01</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Section 1</div>
+            <h2 class="section-title">Titre H1 — "Nos Tarifs"</h2>
+            <p class="section-desc">Un en-tête élégant pour présenter vos offres de Community Management.</p>
+        </div>
+
+        <!-- 1.1 -->
+        <div class="step-card" data-step="1.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">1.1</div>
+                <div class="step-title-area"><div class="step-title">Créer la section titre</div><div class="step-time"><i class="fas fa-clock"></i> 1 min 30</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>« + »</strong> → <strong>1 colonne</strong>.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Éditez la section → <strong>Style → Arrière-plan :</strong> couleur <code>#6C5CE7</code> (violet vif).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Avancé → Rembourrage :</strong> <code>60</code>px haut et <code>60</code>px bas.</div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez un widget <strong>Titre</strong> dans la section. Tapez : <code>Nos Tarifs</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez :
+                    <br>• <strong>Balise HTML :</strong> H1
+                    <br>• <strong>Alignement :</strong> Centre
+                    <br>• <strong>Style → Couleur :</strong> <code>#FFFFFF</code>
+                    <br>• <strong>Typographie → Famille :</strong> <code>Montserrat</code> | <strong>Taille :</strong> <code>48</code>px | <strong>Graisse :</strong> <code>800</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Optionnel :</strong> Glissez un widget <strong>Éditeur de texte</strong> sous le titre. Tapez : <code>Choisissez la formule adaptée à vos besoins. Tous nos forfaits sont sans engagement.</code> → Centré, couleur <code>#FFFFFF</code>, taille <code>18</code>px.</div></div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Section titre prête</strong> — un bel en-tête violet avec titre et sous-titre blancs.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ SECTION 2 : CARTES TARIFS ═══ -->
+    <section class="tuto-section fade-in-view" id="section-cartes" data-nav-label="Cartes Tarifs">
+        <span class="section-number">02</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Section 2</div>
+            <h2 class="section-title">Cartes Tarifs — 3 Colonnes</h2>
+            <p class="section-desc">3 colonnes côte à côte : Starter, Pro (recommandé) et Premium. L'offre du milieu se démarque visuellement.</p>
+        </div>
+
+        <div class="preview-mockup mb-4">
+            <div class="mockup-toolbar">
+                <div class="mockup-dot red"></div><div class="mockup-dot yellow"></div><div class="mockup-dot green"></div>
+                <div class="mockup-url">agence-cm.local/nos-tarifs/</div>
+            </div>
+            <div class="mockup-content" style="background:var(--bg-secondary);padding:1.2rem 0">
+                <div class="pricing-preview">
+                    <div class="pricing-card-preview">
+                        <div class="card-name">Starter</div>
+                        <div class="card-price">299€<span style="font-size:.55rem;font-weight:400;color:var(--text-muted)">/mois</span></div>
+                        <div class="card-feat">✓ 2 réseaux sociaux<br>✓ 12 posts / mois<br>✓ Rapport mensuel</div>
+                        <div class="card-btn">Choisir Starter</div>
+                    </div>
+                    <div class="pricing-card-preview featured">
+                        <div class="featured-badge-preview">★ RECOMMANDÉ</div>
+                        <div class="card-name">Pro</div>
+                        <div class="card-price">599€<span style="font-size:.55rem;font-weight:400;color:var(--text-muted)">/mois</span></div>
+                        <div class="card-feat">✓ 4 réseaux sociaux<br>✓ 20 posts / mois<br>✓ Stories + Reels<br>✓ Community management<br>✓ Rapport hebdomadaire</div>
+                        <div class="card-btn">Choisir Pro</div>
+                    </div>
+                    <div class="pricing-card-preview">
+                        <div class="card-name">Premium</div>
+                        <div class="card-price">999€<span style="font-size:.55rem;font-weight:400;color:var(--text-muted)">/mois</span></div>
+                        <div class="card-feat">✓ Tous les réseaux<br>✓ Posts illimités<br>✓ Publicité incluse<br>✓ Manager dédié</div>
+                        <div class="card-btn">Choisir Premium</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.1 -->
+        <div class="step-card" data-step="2.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.1</div>
+                <div class="step-title-area"><div class="step-title">Créer la section 3 colonnes</div><div class="step-time"><i class="fas fa-clock"></i> 30 sec</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>« + »</strong> sous la section titre → choisissez la structure à <strong>3 colonnes</strong> (3 rectangles côte à côte).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Avancé → Rembourrage :</strong> <code>50</code>px haut et <code>50</code>px bas.</div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Plan :</strong> Chaque colonne contiendra une "carte tarif" composée de 4 widgets empilés : Titre (nom de l'offre), Titre (prix), Liste d'icônes (fonctionnalités), Bouton (CTA). Nous allons d'abord créer la colonne gauche (Starter), puis la dupliquer.</div>
+            </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="step-card" data-step="2.2">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.2</div>
+                <div class="step-title-area"><div class="step-title">Colonne 1 — Carte "Starter" : Titre + Prix</div><div class="step-time"><i class="fas fa-clock"></i> 2 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez un widget <strong>Titre</strong> dans la <strong>1ère colonne</strong> (gauche). Tapez : <code>Starter</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez :
+                    <br>• <strong>Balise HTML :</strong> H3
+                    <br>• <strong>Alignement :</strong> Centre
+                    <br>• <strong>Style → Taille :</strong> <code>24</code>px | <strong>Graisse :</strong> <code>700</code> | <strong>Couleur :</strong> <code>#2C3E50</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez un <strong>2ème widget Titre</strong> sous le premier. Tapez : <code>299€/mois</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez le prix :
+                    <br>• <strong>Balise HTML :</strong> SPAN (pas de balise de titre SEO pour le prix)
+                    <br>• <strong>Alignement :</strong> Centre
+                    <br>• <strong>Style → Couleur :</strong> <code>#6C5CE7</code> (violet — couleur accent)
+                    <br>• <strong>Typographie → Taille :</strong> <code>42</code>px | <strong>Graisse :</strong> <code>800</code>
+                </div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Pourquoi un Titre pour le prix ?</strong> On utilise le widget Titre (et pas le widget Éditeur de texte) car il offre un meilleur contrôle sur la taille et le style. Le prix doit être l'élément le plus visible de la carte.</div>
+            </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="step-card" data-step="2.3">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.3</div>
+                <div class="step-title-area"><div class="step-title">Colonne 1 — Liste d'icônes (fonctionnalités)</div><div class="step-time"><i class="fas fa-clock"></i> 3 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Dans le panneau de gauche, cherchez le widget <strong>« Liste d'icônes »</strong> (Icon List). Glissez-le sous le prix.</div></div>
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Par défaut</strong>, la liste contient 3 éléments avec des icônes en cercle. Nous allons les modifier pour lister les fonctionnalités de l'offre Starter.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur le <strong>1er élément</strong> de la liste pour le déplier :
+                    <br>• <strong>Texte :</strong> <code>2 réseaux sociaux gérés</code>
+                    <br>• <strong>Icône :</strong> cliquez sur l'icône → cherchez <code>check</code> → sélectionnez la <strong>coche</strong> ✓ (fa-check)
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>2ème élément :</strong> Texte : <code>12 posts par mois</code> — Icône : ✓ (check)</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>3ème élément :</strong> Texte : <code>Rapport mensuel</code> — Icône : ✓ (check)</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"+ Ajouter un élément"</strong> pour ajouter une 4ème ligne :</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>4ème élément :</strong> Texte : <code>Calendrier éditorial</code> — Icône : ✓ (check)</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Style → Icône</strong> :
+                    <br>• <strong>Couleur :</strong> <code>#00B894</code> (vert — pour les coches ✓)
+                    <br>• <strong>Taille :</strong> <code>14</code>px
+                </div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text"><strong>Style → Texte</strong> :
+                    <br>• <strong>Couleur :</strong> <code>#555555</code> | <strong>Taille :</strong> <code>15</code>px
+                </div></div>
+                <div class="localwp-box"><i class="fas fa-info-circle"></i> <strong>Version gratuite :</strong> Le widget Liste d'icônes (Icon List) est bien inclus dans Elementor gratuit. Chaque élément peut avoir sa propre icône et son propre lien.</div>
+            </div>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="step-card" data-step="2.4">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.4</div>
+                <div class="step-title-area"><div class="step-title">Colonne 1 — Bouton CTA "Choisir Starter"</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Glissez un widget <strong>Bouton</strong> sous la liste d'icônes.</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text">Texte : <code>Choisir Starter</code> — Alignement : Centre.</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Style</strong> :
+                    <br>• <strong>Couleur du texte :</strong> <code>#6C5CE7</code> (violet)
+                    <br>• <strong>Couleur d'arrière-plan :</strong> <code>#FFFFFF</code> (blanc — transparent)
+                    <br>• <strong>Type de bordure :</strong> Solide | <strong>Largeur :</strong> <code>2</code>px | <strong>Couleur :</strong> <code>#6C5CE7</code>
+                    <br>• <strong>Rayon de bordure :</strong> <code>30</code>px (coins arrondis)
+                    <br>• <strong>Rembourrage :</strong> <code>12</code> haut/bas, <code>30</code> gauche/droite
+                </div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Bouton "fantôme" :</strong> Ce style de bouton (contour sans fond) est appelé "ghost button". Il est discret pour les offres secondaires — l'offre recommandée aura un bouton plein bien visible.</div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Carte Starter complète !</strong> Titre + Prix violet + 4 fonctionnalités avec coches vertes + bouton contour.</div>
+            </div>
+        </div>
+
+        <!-- 2.5 -->
+        <div class="step-card" data-step="2.5">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge orange-badge">2.5</div>
+                <div class="step-title-area"><div class="step-title">Colonne 2 — Carte "Pro" (★ RECOMMANDÉE)</div><div class="step-time"><i class="fas fa-clock"></i> 5 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>C'est l'offre phare !</strong> La colonne du milieu doit visuellement se démarquer pour attirer l'œil du visiteur. Nous allons lui donner un arrière-plan coloré, une bordure, et un badge "Recommandé".</div></div>
+
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>D'abord, styliser la colonne elle-même :</strong> Cliquez sur l'icône de la <strong>colonne du milieu</strong> (l'icône de colonne en haut à gauche de la 2ème colonne, ou clic droit → Modifier la colonne).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Style → Arrière-plan</strong> : couleur <code>#F8F4FF</code> (violet très pâle, presque blanc).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Style → Bordure</strong> :
+                    <br>• <strong>Type :</strong> Solide
+                    <br>• <strong>Largeur :</strong> <code>3</code>px
+                    <br>• <strong>Couleur :</strong> <code>#6C5CE7</code> (violet — pour faire ressortir la carte)
+                    <br>• <strong>Rayon de bordure :</strong> <code>15</code>px (coins arrondis)
+                </div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Avancé → Rembourrage :</strong> <code>30</code>px sur les 4 côtés (pour espacer le contenu des bords de la carte).</div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Onglet <strong>Avancé → Ombre de boîte</strong> (Box Shadow) :
+                    <br>• <strong>Couleur :</strong> <code>rgba(108,92,231,0.2)</code>
+                    <br>• <strong>Flou :</strong> <code>30</code>px | <strong>Étendue :</strong> <code>0</code>px
+                    <br>Cela crée un effet de surélévation qui fait "flotter" la carte.
+                </div></div>
+
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Ajouter le badge "Recommandé" :</strong> Glissez un widget <strong>Titre</strong> en tout premier dans cette colonne. Tapez : <code>★ RECOMMANDÉ</code></div></div>
+                <div class="instruction"><div class="instruction-icon setting"><i class="fas fa-cog"></i></div><div class="instruction-text">Configurez le badge :
+                    <br>• <strong>Balise HTML :</strong> SPAN | <strong>Alignement :</strong> Centre
+                    <br>• <strong>Style → Couleur :</strong> <code>#6C5CE7</code>
+                    <br>• <strong>Typographie → Taille :</strong> <code>13</code>px | <strong>Graisse :</strong> <code>700</code> | <strong>Transform :</strong> Majuscules (Uppercase) | <strong>Espacement des lettres :</strong> <code>2</code>px
+                </div></div>
+
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text">Sous le badge, ajoutez les mêmes 4 widgets que la carte Starter :</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text"><strong>Titre (nom) :</strong> <code>Pro</code> — H3, Centre, <code>24</code>px, Graisse <code>700</code>, Couleur <code>#2C3E50</code></div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text"><strong>Titre (prix) :</strong> <code>599€/mois</code> — Centre, Couleur <code>#6C5CE7</code>, <code>42</code>px, Graisse <code>800</code></div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Liste d'icônes</strong> avec 5 éléments (tous avec icône ✓ verte) :
+                    <br>1. <code>4 réseaux sociaux gérés</code>
+                    <br>2. <code>20 posts par mois</code>
+                    <br>3. <code>Stories + Reels inclus</code>
+                    <br>4. <code>Community management quotidien</code>
+                    <br>5. <code>Rapport hebdomadaire</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Bouton CTA (plein cette fois) :</strong> Texte : <code>Choisir Pro</code>
+                    <br>• <strong>Couleur du texte :</strong> <code>#FFFFFF</code>
+                    <br>• <strong>Couleur d'arrière-plan :</strong> <code>#6C5CE7</code> (violet plein — se démarque !)
+                    <br>• <strong>Rayon de bordure :</strong> <code>30</code>px
+                    <br>• <strong>Rembourrage :</strong> <code>14</code> haut/bas, <code>35</code> gauche/droite
+                </div></div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Carte Pro terminée !</strong> Badge "Recommandé", fond violet pâle, bordure colorée, ombre, bouton plein violet — impossible de la manquer.</div>
+            </div>
+        </div>
+
+        <!-- 2.6 -->
+        <div class="step-card" data-step="2.6">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge">2.6</div>
+                <div class="step-title-area"><div class="step-title">Colonne 3 — Carte "Premium"</div><div class="step-time"><i class="fas fa-clock"></i> 3 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon info"><i class="fas fa-info"></i></div><div class="instruction-text"><strong>Même structure que Starter</strong> (sans le fond coloré ni la bordure) mais avec le contenu Premium.</div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text"><strong>Titre (nom) :</strong> <code>Premium</code> — H3, Centre, <code>24</code>px, Graisse <code>700</code></div></div>
+                <div class="instruction"><div class="instruction-icon type"><i class="fas fa-keyboard"></i></div><div class="instruction-text"><strong>Titre (prix) :</strong> <code>999€/mois</code> — Centre, Couleur <code>#6C5CE7</code>, <code>42</code>px, Graisse <code>800</code></div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Liste d'icônes</strong> — 5 éléments avec ✓ vertes :
+                    <br>1. <code>Tous les réseaux sociaux</code>
+                    <br>2. <code>Posts illimités</code>
+                    <br>3. <code>Publicité payante incluse</code>
+                    <br>4. <code>Manager dédié</code>
+                    <br>5. <code>Rapport en temps réel</code>
+                </div></div>
+                <div class="instruction"><div class="instruction-icon drag"><i class="fas fa-hand-pointer"></i></div><div class="instruction-text"><strong>Bouton (contour) :</strong> <code>Choisir Premium</code> — même style "ghost" que Starter (texte violet, fond blanc, bordure violette, rayon 30px).</div></div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i> <strong>Gain de temps :</strong> Au lieu de tout recréer, vous pouvez faire un <strong>clic droit sur la colonne Starter → Dupliquer</strong>, puis glisser la copie dans la 3ème colonne et modifier les textes. Attention : dupliquez la <strong>colonne</strong>, pas la section.</div>
+                <div class="success-box"><i class="fas fa-check-circle"></i> <strong>Les 3 cartes sont en place !</strong> Starter et Premium ont un style sobre, tandis que Pro se démarque avec son fond, sa bordure et son bouton plein.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ SECTION 3 : PUBLIER ═══ -->
+    <section class="tuto-section fade-in-view" id="section-publier" data-nav-label="Publier">
+        <span class="section-number">03</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Finalisation</div>
+            <h2 class="section-title">Publier &amp; Vérifier</h2>
+            <p class="section-desc">Sauvegardez, testez le responsive et admirez vos 3 cartes tarifs.</p>
+        </div>
+
+        <!-- 3.1 -->
+        <div class="step-card" data-step="3.1">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge"><i class="fas fa-rocket"></i></div>
+                <div class="step-title-area"><div class="step-title">Publier et vérifier le résultat</div><div class="step-time"><i class="fas fa-clock"></i> 1 min</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"PUBLIER"</strong> (ou <strong>Ctrl+S</strong>) en bas à gauche d'Elementor. Confirmez.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text">Cliquez sur <strong>"Voir la page"</strong> pour l'ouvrir dans un nouvel onglet.</div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Vérifiez :</strong>
+                    <br>• Les <strong>3 cartes</strong> sont bien alignées côte à côte
+                    <br>• La carte <strong>Pro</strong> se démarque visuellement (fond, bordure, ombre)
+                    <br>• Les <strong>prix</strong> sont grands et visibles en violet
+                    <br>• Les <strong>coches vertes ✓</strong> sont alignées devant chaque fonctionnalité
+                    <br>• Les <strong>boutons</strong> sont bien arrondis et cliquables
+                </div></div>
+                <div class="instruction"><div class="instruction-icon click"><i class="fas fa-mouse-pointer"></i></div><div class="instruction-text"><strong>Test responsive :</strong> Retournez dans Elementor → icône <strong>📱 responsive</strong> (ou <strong>Ctrl+Shift+M</strong>). Vérifiez que les 3 colonnes passent en <strong>1 seule colonne empilée</strong> sur mobile. C'est le comportement par défaut d'Elementor.</div></div>
+                <div class="localwp-box"><i class="fas fa-globe"></i> <strong>Local WP :</strong> Page visible à <span class="localwp-url">http://agence-cm.local/nos-tarifs/</span>. Utilisez <strong>"Live Link"</strong> pour la partager avec le formateur.</div>
+                <div class="success-box"><i class="fas fa-trophy"></i> <strong>Félicitations !</strong> Votre Page Tarifs est terminée ! 3 cartes professionnelles avec prix, listes de fonctionnalités et boutons CTA — l'offre Pro attire l'œil immédiatement. Le tout avec <strong>Elementor gratuit</strong> sur <strong>Local WP</strong>.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ RÉCAPITULATIF ═══ -->
+    <section class="tuto-section fade-in-view" id="section-recap" data-nav-label="Récapitulatif">
+        <span class="section-number">✓</span>
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> Récapitulatif</div>
+            <h2 class="section-title">Checklist &amp; Référence</h2>
+        </div>
+
+        <div class="step-card" style="border-color:rgba(0,184,148,.2)">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-success),rgba(0,184,148,.5))"><i class="fas fa-clipboard-check"></i></div>
+                <div class="step-title-area"><div class="step-title">Checklist de vérification</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body show">
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Local WP lancé, site démarré (Running)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Modèle "Elementor Pleine largeur"</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Section Titre : H1 "Nos Tarifs" blanc sur fond violet #6C5CE7</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Carte Starter : Titre + Prix 299€ violet + 4 fonctionnalités ✓ + bouton contour</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Carte Pro (★) : Badge "Recommandé" + fond #F8F4FF + bordure #6C5CE7 + ombre + bouton plein violet</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Carte Premium : Titre + Prix 999€ violet + 5 fonctionnalités ✓ + bouton contour</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Les 3 colonnes sont alignées horizontalement (desktop)</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Responsive : les colonnes s'empilent en 1 colonne sur mobile</div></div>
+                <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><i class="fas fa-check"></i></div><div class="check-label">Page publiée et vérifiée</div></div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-primary),rgba(108,92,231,.5))"><i class="fas fa-puzzle-piece"></i></div>
+                <div class="step-title-area"><div class="step-title">Widgets utilisés (tous gratuits)</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <table class="recap-table">
+                    <thead><tr><th>Widget</th><th>Utilisé pour</th><th>Gratuit ?</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Titre</strong> (Heading)</td><td>H1 page, noms des offres, prix, badge</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Éditeur de texte</strong></td><td>Sous-titre (optionnel)</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Liste d'icônes</strong> (Icon List)</td><td>Fonctionnalités avec ✓ (×3 cartes)</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                        <tr><td><strong>Bouton</strong> (Button)</td><td>CTA "Choisir…" (×3 cartes)</td><td style="color:var(--accent-success)">✅ Oui</td></tr>
+                    </tbody>
+                </table>
+                <div class="localwp-box"><i class="fas fa-info-circle"></i> <strong>100% gratuit !</strong> Aucun widget Pro n'a été utilisé. Les colonnes, arrière-plans, bordures et ombres sont des fonctionnalités de base d'Elementor gratuit.</div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-warning),rgba(253,203,110,.5))"><i class="fas fa-keyboard"></i></div>
+                <div class="step-title-area"><div class="step-title">Raccourcis clavier Elementor</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <table class="recap-table">
+                    <thead><tr><th>Raccourci</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>Ctrl + S</code></td><td>Sauvegarder / Publier</td></tr>
+                        <tr><td><code>Ctrl + Z</code></td><td>Annuler</td></tr>
+                        <tr><td><code>Ctrl + D</code></td><td>Dupliquer l'élément</td></tr>
+                        <tr><td><code>Suppr</code></td><td>Supprimer l'élément</td></tr>
+                        <tr><td><code>Ctrl + Shift + M</code></td><td>Aperçu responsive</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header" onclick="toggleStep(this)">
+                <div class="step-number-badge" style="background:linear-gradient(135deg,var(--accent-teal),rgba(0,206,201,.5))"><i class="fas fa-palette"></i></div>
+                <div class="step-title-area"><div class="step-title">Récapitulatif des valeurs par carte</div></div>
+                <button class="step-toggle"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="step-body">
+                <table class="recap-table">
+                    <thead><tr><th>Élément</th><th>Starter</th><th>Pro ★</th><th>Premium</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Prix</strong></td><td><code>299€/mois</code></td><td><code>599€/mois</code></td><td><code>999€/mois</code></td></tr>
+                        <tr><td><strong>Réseaux</strong></td><td>2</td><td>4</td><td>Tous</td></tr>
+                        <tr><td><strong>Posts</strong></td><td>12/mois</td><td>20/mois</td><td>Illimités</td></tr>
+                        <tr><td><strong>Fond colonne</strong></td><td>Aucun</td><td><code>#F8F4FF</code></td><td>Aucun</td></tr>
+                        <tr><td><strong>Bordure</strong></td><td>Non</td><td><code>#6C5CE7</code> 3px</td><td>Non</td></tr>
+                        <tr><td><strong>Ombre</strong></td><td>Non</td><td>Oui (flou 30px)</td><td>Non</td></tr>
+                        <tr><td><strong>Bouton</strong></td><td>Contour (ghost)</td><td>Plein violet</td><td>Contour (ghost)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<div class="col-lg-4">
+    <div class="progress-panel" id="progressPanel">
+        <div class="progress-title"><i class="fas fa-chart-line" style="color:var(--accent-primary);margin-right:6px"></i> Progression</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBarFill"></div></div>
+        <div class="progress-text" id="progressText">0 / 12 étapes</div>
+        <div class="section-divider" style="margin:1rem 0"></div>
+        <div class="progress-section-item active-section" data-target="section-prerequis" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>0. Prérequis</span></div>
+        <div class="progress-section-item" data-target="section-titre" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>1. Titre H1</span></div>
+        <div class="progress-section-item" data-target="section-cartes" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>2. Cartes Tarifs</span></div>
+        <div class="progress-section-item" data-target="section-publier" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>3. Publier</span></div>
+        <div class="progress-section-item" data-target="section-recap" onclick="scrollToSection(this)"><div class="status-icon"><i class="fas fa-check"></i></div><span>✓ Récapitulatif</span></div>
+        <div class="section-divider" style="margin:1rem 0"></div>
+        <div style="text-align:center">
+            <button class="btn btn-sm px-3 py-2" style="background:rgba(108,92,231,.15);color:var(--accent-secondary);border:1px solid rgba(108,92,231,.25);border-radius:10px;font-size:.78rem;font-weight:600" onclick="expandAll()"><i class="fas fa-expand-alt me-1"></i> Tout déplier</button>
+            <button class="btn btn-sm px-3 py-2 ms-1" style="background:rgba(0,206,201,.1);color:var(--accent-teal);border:1px solid rgba(0,206,201,.2);border-radius:10px;font-size:.78rem;font-weight:600" onclick="collapseAll()"><i class="fas fa-compress-alt me-1"></i> Tout replier</button>
+        </div>
+        <div class="section-divider" style="margin:1rem 0"></div>
+        <div style="background:rgba(108,92,231,.06);border-radius:var(--radius-md);padding:1rem;font-size:.78rem;color:var(--text-muted);line-height:1.6">
+            <i class="fas fa-info-circle" style="color:var(--accent-primary)"></i>
+            <strong style="color:var(--text-secondary)">Légende :</strong><br>
+            <span style="color:var(--accent-primary)"><i class="fas fa-mouse-pointer"></i></span> Cliquer &nbsp;
+            <span style="color:var(--accent-success)"><i class="fas fa-keyboard"></i></span> Taper &nbsp;
+            <span style="color:var(--accent-teal)"><i class="fas fa-hand-pointer"></i></span> Glisser &nbsp;
+            <span style="color:var(--accent-secondary)"><i class="fas fa-cog"></i></span> Régler &nbsp;
+            <span style="color:var(--accent-localwp)"><i class="fas fa-server"></i></span> LocalWP &nbsp;
+            <span style="color:var(--accent-warning)"><i class="fas fa-info"></i></span> Info
+        </div>
+    </div>
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand"><span>MODE</span>83</div>
+        <p class="footer-text text-white">Centre de Formation Numérique — Draguignan</p>
+        <p class="footer-text text-white" style="margin-top:4px">Exercice 4 : Page Tarifs — <strong>Local WP</strong> + <strong>Elementor Gratuit</strong></p>
+        <p class="footer-text text-white" style="margin-top:4px">Formation CM</p>
+        <p class="footer-text text-white" style="margin-top:8px;opacity:.8">© 2026 MODE 83</p>
+    </div>
+</footer>
+
+<div class="confetti-container" id="confettiContainer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function toggleStep(h){const c=h.closest('.step-card'),b=c.querySelector('.step-body'),t=c.querySelector('.step-toggle');b.classList.toggle('show');t.classList.toggle('open');if(b.classList.contains('show')){c.classList.add('completed');updateProgress()}}
+function expandAll(){document.querySelectorAll('.step-card').forEach(c=>{c.querySelector('.step-body').classList.add('show');c.querySelector('.step-toggle').classList.add('open');c.classList.add('completed')});updateProgress()}
+function collapseAll(){document.querySelectorAll('.step-card').forEach(c=>{c.querySelector('.step-body').classList.remove('show');c.querySelector('.step-toggle').classList.remove('open')})}
+function toggleCheck(i){i.classList.toggle('checked');updateProgress()}
+function updateProgress(){const t=document.querySelectorAll('.step-card').length,d=document.querySelectorAll('.step-card.completed').length,p=Math.round((d/t)*100);document.getElementById('progressBarFill').style.width=p+'%';document.getElementById('progressText').textContent=d+' / '+t+' étapes';document.getElementById('navProgressBar').style.width=p+'%';document.getElementById('progressPercent').textContent=p+'%';if(p===100)launchConfetti()}
+function scrollToSection(e){const t=document.getElementById(e.getAttribute('data-target'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+function buildSidebarNav(){const s=document.querySelectorAll('.tuto-section'),sb=document.getElementById('sidebarNav');s.forEach(sec=>{const d=document.createElement('button');d.className='sidebar-dot';d.setAttribute('data-label',sec.getAttribute('data-nav-label')||'');d.addEventListener('click',()=>sec.scrollIntoView({behavior:'smooth',block:'start'}));sb.appendChild(d)})}
+function setupObservers(){const fo=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')}),{threshold:.1});document.querySelectorAll('.fade-in-view').forEach(el=>fo.observe(el));const ss=document.querySelectorAll('.tuto-section'),dots=document.querySelectorAll('.sidebar-dot'),items=document.querySelectorAll('.progress-section-item');const so=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){const i=Array.from(ss).indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('active',j===i));items.forEach((p,j)=>p.classList.toggle('active-section',j===i))}}),{threshold:.2,rootMargin:'-80px 0px -50% 0px'});ss.forEach(s=>so.observe(s))}
+function launchConfetti(){const c=document.getElementById('confettiContainer'),cols=['#6C5CE7','#00cec9','#00b894','#fdcb6e','#51E27D','#a29bfe'];for(let i=0;i<80;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=Math.random()*100+'vw';p.style.background=cols[Math.floor(Math.random()*cols.length)];p.style.animationDelay=Math.random()*2+'s';p.style.borderRadius=Math.random()>.5?'50%':'2px';p.style.width=(Math.random()*8+6)+'px';p.style.height=(Math.random()*8+6)+'px';c.appendChild(p)}setTimeout(()=>c.innerHTML='',5000)}
+document.addEventListener('DOMContentLoaded',()=>{buildSidebarNav();setupObservers();window.addEventListener('scroll',()=>document.getElementById('topNav').classList.toggle('scrolled',window.scrollY>50))})
+</script>
+</body>
+</html>
